@@ -12,7 +12,7 @@ and `notify-send`. herdr is optional.
 
 ```bash
 # 1. Install the plugin and put it on the bar
-omarchy plugin add https://github.com/MevenLeVrai/omarchy-agent-hq.git --enable
+omarchy plugin add https://github.com/MevenLeVrai/omarchy-agent-qg.git --enable
 
 # 2. Hide the stock widget so there is only one robot
 omarchy plugin disable omarchy.agents
