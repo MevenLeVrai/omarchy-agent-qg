@@ -1,0 +1,82 @@
+{
+  "activity.live": "Live",
+  "activity.nobody": "No agent running. The robot is napping.",
+  "activity.since": "for %1",
+  "activity.seconds": "%1 s",
+  "activity.minutes": "%1 min",
+  "activity.hours": "%1 h",
+
+  "state.sleeping": "sleeping",
+  "state.idle": "waiting for you",
+  "state.thinking": "thinking",
+  "state.coding": "coding",
+  "state.cooking": "cooking a command",
+  "state.searching": "digging around",
+  "state.done": "done",
+  "state.approval": "needs your approval",
+  "state.question": "has a question",
+  "state.angry": "is blocked",
+
+  "mood.sleeping.0": "zZz… %1 dreams of electric sheep",
+  "mood.sleeping.1": "%1 is recharging",
+  "mood.sleeping.2": "Standby. Do not disturb the robot.",
+  "mood.sleeping.3": "%1 is counting bytes to fall asleep",
+  "mood.sleeping.4": "%1 snores in binary",
+
+  "mood.idle.0": "%1 is twiddling its bolts",
+  "mood.idle.1": "%1 awaits your orders, chef",
+  "mood.idle.2": "%1 whistles in the terminal",
+  "mood.idle.3": "%1 watches the cursor blink",
+
+  "mood.thinking.0": "%1 is thinking really hard… smoke rising",
+  "mood.thinking.1": "%1 is sinking… er, thinking",
+  "mood.thinking.2": "%1's neurons are overheating",
+  "mood.thinking.3": "%1 consults the token oracle",
+  "mood.thinking.4": "%1 scratches its antenna",
+  "mood.thinking.5": "%1 weighs the pros and cons",
+
+  "mood.coding.0": "%1 types faster than its shadow",
+  "mood.coding.1": "%1 codes like a starred chef",
+  "mood.coding.2": "Ctrl+S, Ctrl+S, Ctrl+S…",
+  "mood.coding.3": "%1 is in the zone, do not disturb",
+  "mood.coding.4": "%1 writes code that works (probably)",
+
+  "mood.cooking.0": "%1 is simmering a command",
+  "mood.cooking.1": "Something's cooking in the terminal",
+  "mood.cooking.2": "%1 sautés some bash in butter",
+  "mood.cooking.3": "%1 keeps an eye on the oven",
+  "mood.cooking.4": "Chef %1 at the stove",
+
+  "mood.searching.0": "%1 digs through your files",
+  "mood.searching.1": "%1 plays detective",
+  "mood.searching.2": "grep, grep, grep…",
+  "mood.searching.3": "%1 sniffs the source code",
+
+  "mood.done.0": "%1 is done and does a victory dance",
+  "mood.done.1": "%1 dabs. Mission accomplished.",
+  "mood.done.2": "Task done, %1 is wiggling",
+  "mood.done.3": "%1 moonwalks across your branch",
+  "mood.done.4": "%1 awaits the applause",
+
+  "mood.approval.0": "%1 is waiting for your green light!",
+  "mood.approval.1": "Hey! %1 needs your approval",
+  "mood.approval.2": "%1 raises its hand: shall we?",
+  "mood.approval.3": "%1 taps on the glass: approve me!",
+
+  "mood.question.0": "%1 has a question for you",
+  "mood.question.1": "%1 needs your opinion",
+  "mood.question.2": "%1 is scratching its head, your turn",
+
+  "mood.angry.0": "%1 is blocked and getting angry!",
+  "mood.angry.1": "%1 is stomping its feet, come unblock it",
+  "mood.angry.2": "Grrr. %1 is stuck.",
+  "mood.angry.3": "Steam is coming out of %1's ears",
+  "mood.angry.4": "%1 threatens to rage quit",
+
+  "notify.approval": "%1 needs your approval",
+  "notify.question": "%1 has a question",
+  "notify.angry.waiting": "%1 has been blocked for %2",
+  "notify.angry.stuck": "%1 hasn't moved for %2",
+  "notify.angry.errors": "%1 keeps failing",
+  "notify.angry.error": "%1 hit an error"
+}

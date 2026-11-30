@@ -1,0 +1,82 @@
+{
+  "activity.live": "En direct",
+  "activity.nobody": "Aucun agent en route. Le robot fait la sieste.",
+  "activity.since": "depuis %1",
+  "activity.seconds": "%1 s",
+  "activity.minutes": "%1 min",
+  "activity.hours": "%1 h",
+
+  "state.sleeping": "dort",
+  "state.idle": "t'attend",
+  "state.thinking": "réfléchit",
+  "state.coding": "code",
+  "state.cooking": "mijote une commande",
+  "state.searching": "fouille",
+  "state.done": "a fini",
+  "state.approval": "attend ton approbation",
+  "state.question": "te pose une question",
+  "state.angry": "est bloqué",
+
+  "mood.sleeping.0": "zZz… %1 rêve de moutons électriques",
+  "mood.sleeping.1": "%1 recharge ses batteries",
+  "mood.sleeping.2": "Mode veille. Ne pas déranger le robot.",
+  "mood.sleeping.3": "%1 compte les octets pour s'endormir",
+  "mood.sleeping.4": "%1 ronfle en binaire",
+
+  "mood.idle.0": "%1 se tourne les boulons en t'attendant",
+  "mood.idle.1": "%1 attend tes ordres, chef",
+  "mood.idle.2": "%1 sifflote dans le terminal",
+  "mood.idle.3": "%1 regarde le curseur clignoter",
+
+  "mood.thinking.0": "%1 réfléchit très fort… ça fume",
+  "mood.thinking.1": "%1 sinking… euh, thinking",
+  "mood.thinking.2": "Neurones de %1 en surchauffe",
+  "mood.thinking.3": "%1 consulte l'oracle des tokens",
+  "mood.thinking.4": "%1 se gratte l'antenne",
+  "mood.thinking.5": "%1 pèse le pour et le contre",
+
+  "mood.coding.0": "%1 tape plus vite que son ombre",
+  "mood.coding.1": "%1 code comme un chef étoilé",
+  "mood.coding.2": "Ctrl+S, Ctrl+S, Ctrl+S…",
+  "mood.coding.3": "%1 est dans la zone, ne pas déranger",
+  "mood.coding.4": "%1 écrit du code qui marche (normalement)",
+
+  "mood.cooking.0": "%1 mijote une commande à feu doux",
+  "mood.cooking.1": "Ça cuit dans le terminal",
+  "mood.cooking.2": "%1 fait revenir du bash dans du beurre",
+  "mood.cooking.3": "%1 surveille la cuisson",
+  "mood.cooking.4": "Chef %1 aux fourneaux",
+
+  "mood.searching.0": "%1 fouille dans tes fichiers",
+  "mood.searching.1": "%1 joue les détectives",
+  "mood.searching.2": "grep, grep, grep…",
+  "mood.searching.3": "%1 renifle le code source",
+
+  "mood.done.0": "%1 a fini et fait la danse de la victoire",
+  "mood.done.1": "%1 dab. Mission accomplie.",
+  "mood.done.2": "Tâche terminée, %1 se trémousse",
+  "mood.done.3": "%1 fait le moonwalk sur ta branche",
+  "mood.done.4": "%1 attend les applaudissements",
+
+  "mood.approval.0": "%1 attend ton feu vert !",
+  "mood.approval.1": "Hep ! %1 a besoin de ton approbation",
+  "mood.approval.2": "%1 lève la main : on y va ?",
+  "mood.approval.3": "%1 tapote la vitre : approuve-moi !",
+
+  "mood.question.0": "%1 te pose une question",
+  "mood.question.1": "%1 a besoin de ton avis",
+  "mood.question.2": "%1 se gratte la tête, à toi de répondre",
+
+  "mood.angry.0": "%1 est bloqué et commence à s'énerver !",
+  "mood.angry.1": "%1 tape du pied, viens le débloquer",
+  "mood.angry.2": "Grrr. %1 n'avance plus.",
+  "mood.angry.3": "%1 fume des oreilles",
+  "mood.angry.4": "%1 menace de faire un rage quit",
+
+  "notify.approval": "%1 attend ton approbation",
+  "notify.question": "%1 te pose une question",
+  "notify.angry.waiting": "%1 est bloqué depuis %2",
+  "notify.angry.stuck": "%1 ne donne plus signe de vie depuis %2",
+  "notify.angry.errors": "%1 enchaîne les erreurs",
+  "notify.angry.error": "%1 a rencontré une erreur"
+}
