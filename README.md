@@ -49,6 +49,8 @@ The bar icon is a small monochrome cartoon robot (`Robot.qml`) that acts out
 the most urgent agent session, with a rotating funny line in its tooltip and a
 **Live** section in the panel listing every session.
 
+![The robot's ten activity moods, from sleeping and coding to approval and angry](assets/robot-expressions.jpg)
+
 | Mood | When | The robot |
 |---|---|---|
 | `sleeping` | no session, or idle for 10 min | sleeps, Zzz |
