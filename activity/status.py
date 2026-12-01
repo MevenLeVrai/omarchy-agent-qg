@@ -15,6 +15,7 @@ STATE_DIR = os.path.join(
     os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"),
     "omarchy", "agents", "activity",
 )
+COPILOT_SESSIONS = os.path.expanduser("~/.copilot/session-state")
 HERDR_SEEN = os.path.join(STATE_DIR, ".herdr-since.json")
 
 # Waiting on a human this long reads as blocked.
@@ -38,6 +39,16 @@ def pid_is_agent(pid):
         return any(a in cmd for a in ("copilot", "claude", "codex"))
     except (OSError, TypeError, ValueError):
         return False
+
+
+def orphan_subagent(rec, now):
+    """Copilot subagents get their own session id but no session directory,
+    and never fire sessionEnd, so their last event would read as stuck."""
+    if rec.get("agent") != "copilot" or not os.path.isdir(COPILOT_SESSIONS):
+        return False
+    if now - rec.get("updated", now) < 60:
+        return False
+    return not os.path.isdir(os.path.join(COPILOT_SESSIONS, str(rec.get("session", "/"))))
 
 
 def effective(rec, now):
@@ -84,7 +95,7 @@ def hook_sessions(now):
         verified = bool(rec.get("pidVerified")) and pid_is_agent(pid)
         dead = bool(rec.get("pidVerified")) and not verified
         age = now - rec.get("updated", 0)
-        if dead or age > FORGET_AFTER_SEC or (not verified and age > 2 * 3600):
+        if dead or age > FORGET_AFTER_SEC or (not verified and age > 2 * 3600) or orphan_subagent(rec, now):
             try:
                 os.remove(path)
             except OSError:
