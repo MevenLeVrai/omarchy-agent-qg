@@ -27,6 +27,17 @@ QUESTION_TOOLS = {"askuser", "askuserquestion"}
 AGENT_PROCS = ("copilot", "claude", "codex")
 
 
+def private_open(path, flags):
+    # Owner-only file; fchmod also tightens files that already exist.
+    fd = os.open(path, flags, 0o600)
+    try:
+        os.fchmod(fd, 0o600)
+        return os.fdopen(fd, "a" if flags & os.O_APPEND else "w")
+    except BaseException:
+        os.close(fd)
+        raise
+
+
 def norm(name):
     return re.sub(r"[^a-z]", "", str(name or "").lower())
 
@@ -122,9 +133,10 @@ def main():
     if not isinstance(payload, dict):
         payload = {}
 
-    os.makedirs(STATE_DIR, exist_ok=True)
+    os.makedirs(STATE_DIR, mode=0o700, exist_ok=True)
+    os.chmod(STATE_DIR, 0o700)
     if os.path.exists(DEBUG_FLAG):
-        with open(os.path.join(STATE_DIR, "debug.log"), "a") as log:
+        with private_open(os.path.join(STATE_DIR, "debug.log"), os.O_WRONLY | os.O_CREAT | os.O_APPEND) as log:
             log.write(json.dumps({"t": time.time(), "agent": agent, "event": event, "payload": payload})[:4000] + "\n")
 
     session = str(payload.get("sessionId") or payload.get("session_id") or "")
@@ -223,7 +235,7 @@ def main():
         "updated": now,
     })
     tmp = f"{path}.{os.getpid()}.tmp"
-    with open(tmp, "w") as f:
+    with private_open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC) as f:
         json.dump(rec, f)
     os.replace(tmp, path)
 
