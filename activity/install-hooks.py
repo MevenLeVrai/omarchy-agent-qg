@@ -61,12 +61,25 @@ def strip_ours(hooks):
 
 
 def save_claude(data):
-    if os.path.exists(CLAUDE_FILE):
-        shutil.copy2(CLAUDE_FILE, f"{CLAUDE_FILE}.bak.{int(time.time())}")
-    tmp = CLAUDE_FILE + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(data, f, indent=2)
-    os.replace(tmp, CLAUDE_FILE)
+    # Write through a symlinked dotfile instead of replacing the link, and
+    # never loosen the permissions: settings.json can hold tokens.
+    target = os.path.realpath(CLAUDE_FILE)
+    mode = 0o600
+    if os.path.exists(target):
+        mode = os.stat(target).st_mode & 0o777
+        backup = f"{target}.bak.{int(time.time())}"
+        shutil.copy2(target, backup)
+        os.chmod(backup, mode)
+    tmp = f"{target}.{os.getpid()}.tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, mode)
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(data, f, indent=2)
+        os.replace(tmp, target)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
 
 
 def install_claude():
