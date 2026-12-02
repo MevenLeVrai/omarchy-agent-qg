@@ -76,8 +76,21 @@ def effective(rec, now):
     return state, detail, since, reason
 
 
+def tighten_permissions():
+    """Migrates data written by older versions: owner-only dir, files and log."""
+    try:
+        os.chmod(STATE_DIR, 0o700)
+        for name in os.listdir(STATE_DIR):
+            path = os.path.join(STATE_DIR, name)
+            if os.path.isfile(path) and not os.path.islink(path):
+                os.chmod(path, 0o600)
+    except OSError:
+        pass
+
+
 def hook_sessions(now):
     out = []
+    tighten_permissions()
     try:
         names = os.listdir(STATE_DIR)
     except OSError:
