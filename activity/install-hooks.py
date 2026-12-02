@@ -67,9 +67,13 @@ def save_claude(data):
     mode = 0o600
     if os.path.exists(target):
         mode = os.stat(target).st_mode & 0o777
+        # Created with the final mode before any content is written.
         backup = f"{target}.bak.{int(time.time())}"
-        shutil.copy2(target, backup)
-        os.chmod(backup, mode)
+        with open(target, "rb") as src:
+            bfd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+            with os.fdopen(bfd, "wb") as dst:
+                os.fchmod(bfd, mode)
+                shutil.copyfileobj(src, dst)
     tmp = f"{target}.{os.getpid()}.tmp"
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, mode)
     try:
